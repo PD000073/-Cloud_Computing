@@ -1,4 +1,4 @@
-rootProject.name = 'L03PB01-Strangler-Pattern'
+rootProject.name = 'L02P02-TUM-Social-App-[Strangler-Pattern]'
 include 'follow-microservice'
 include 'tweet-microservice'
 include 'login-microservice'

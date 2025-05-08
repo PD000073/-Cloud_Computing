@@ -2,14 +2,12 @@ package EIST24L03PB01;
 
 import EIST24L03PB01.Client.Client;
 
-import java.text.ParseException;
-
 import java.util.Scanner;
 
 public final class Main {
     private final Client client = new Client();
 
-    public static void main(String[] args) throws ParseException {
+    public static void main(String[] args) {
         Main main = new Main();
         main.operate();
     }
