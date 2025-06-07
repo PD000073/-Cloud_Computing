@@ -11,6 +11,7 @@ public class Application {
      */
     public Application(String name, FileAccessController fileAccessController) {
     }
+
     /*
     TODO 1.2
         Introduce the method readFile(File), that calls the corresponding method of

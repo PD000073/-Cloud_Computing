@@ -11,7 +11,6 @@ public class CapabilityManager {
         Add a new variable capabilityMap as depicted in the UML diagram.
         Don't forget to initialize the variable in the constructor.
      */
-
     public CapabilityManager(HashMap<Application, Set<Capability>> capabilityMap) {
     }
 
