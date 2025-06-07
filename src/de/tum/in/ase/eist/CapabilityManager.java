@@ -2,6 +2,7 @@ package de.tum.in.ase.eist;
 
 import java.io.File;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Set;
 
 public class CapabilityManager {
