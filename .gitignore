@@ -1,6 +1,7 @@
 assignment/src/
 assignment/resources/
 
+
 *.class
 .idea
 bin
@@ -90,3 +91,5 @@ out
 # Gradle
 .gradle
 !gradle/wrapper/gradle-wrapper.jar
+build.gradle
+settings.gradle
