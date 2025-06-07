@@ -78,7 +78,6 @@ def main():
     pass
 
     print("KV store after operations:", comparison_kv_store)
-
     
     # Step 4 - Apply Undo Log to the KV-store
     print("After applying undo log:")
