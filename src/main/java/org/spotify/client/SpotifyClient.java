@@ -41,7 +41,7 @@ public class SpotifyClient {
                 int sec=track.getDuration()%60;
                 String inmin=String.format("%d:%2d",min,sec);
                 play.append(srno++).append(". ").append(track.getName()).append(" - ")
-                    .append(track.getArtist()).append(" (").append(inmin).append(")");
+                    .append(track.getArtist()).append(" (").append(inmin).append(")/n");
 
         }
         return playlist.toString();
