@@ -24,7 +24,7 @@ public class SpotifyClient {
     public String displayPlaylist(int[] playlist) throws SpotifyClientException {
         // TODO: Implement displayPlaylist
         if(playlist==null || playlist.length==0){
-            return null;
+            throw new SpotifyClientException("Failed to get track metadata");
         }
         try{
             Channel channel=spotifyConnection.getStub().getChannel();
@@ -50,7 +50,7 @@ public class SpotifyClient {
 
     public String displayAlbum(int id) throws SpotifyClientException {
         if (id == 0) {
-            return null;
+            throw new SpotifyClientException("Failed to get album metadata");
         }
         try {
             Channel channel = spotifyConnection.getStub().getChannel();
