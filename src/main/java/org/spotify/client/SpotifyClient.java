@@ -31,6 +31,9 @@ public class SpotifyClient {
             MetadataServiceGrpc.MetadataServiceBlockingStub stub= MetadataServiceGrpc.newBlockingStub(channel);
             EntitiesRequest request= EntitiesRequest.newBuilder().addAllId(Arrays.stream(playlist).boxed().collect(Collectors.toList())).build();
             Tracks response=stub.getTrackMetadata(request);
+            if (response.getTrackCount() == 0) {
+                throw new SpotifyClientException("Failed to get track metadata");
+            }
             StringBuilder play=new StringBuilder();
             int srno =1;
             for(Track track: response.getTrackList()){
