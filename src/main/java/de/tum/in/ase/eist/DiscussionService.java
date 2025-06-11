@@ -18,7 +18,7 @@ public class DiscussionService {
 
     public void createDiscussion(String username, Long token, String topic) {
         // TODO Part 3: Implement Discussion Service
-        if (authenticationService.isAuthenticated(username,token)) {
+        if (!authenticationService.isAuthenticated(username,token)) {
             return;
         }
         Discussion discussion = new Discussion(topic);
@@ -27,7 +27,7 @@ public class DiscussionService {
 
     public void addComment(String username, Long token, String topic, String comment) {
         // TODO Part 3: Implement Discussion Service
-        if (authenticationService.isAuthenticated(username,token)) {
+        if (!authenticationService.isAuthenticated(username,token)) {
             return;
         }
         var optionalDiscussion = discussions.stream().filter(discussion -> discussion.getTopic().equals(topic)).findFirst();

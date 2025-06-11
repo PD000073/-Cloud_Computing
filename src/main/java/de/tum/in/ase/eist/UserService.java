@@ -32,7 +32,7 @@ public class UserService {
 
     public void deleteUser(String username, Long token) {
         // TODO Part 1: Implement User Service
-        if (authenticationService.isAuthenticated(username,token)) {
+        if (!authenticationService.isAuthenticated(username,token)) {
             return;
         }
         discussionService.deleteUserComments(username);
