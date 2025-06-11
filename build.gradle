@@ -52,3 +52,6 @@ sourceSets {
         }
     }
 }
+dependencies {
+    implementation "com.google.protobuf:protobuf-java-util:3.21.12"
+}

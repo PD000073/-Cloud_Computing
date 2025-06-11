@@ -34,4 +34,20 @@ public class MetadataServiceImpl extends MetadataServiceGrpc.MetadataServiceImpl
         responseObserver.onNext(tracks.build());
         responseObserver.onCompleted();
     }
+
+    public void getAlbumMetadata(EntitiesRequest request, StreamObserver<Albums> responseObserver){
+        Albums.Builder albums=Albums.newBuilder();
+        for(int i=0;i<request.getIdCount();i++){
+            Album album=database.findAlbumById(request.getId(i));
+
+            if(album==null){
+                responseObserver.onNext((Albums.newBuilder().build()));
+                responseObserver.onCompleted();
+            }
+
+            albums.addAlbum(album);
+        }
+        responseObserver.onNext(albums.build());
+        responseObserver.onCompleted();
+    }
 }

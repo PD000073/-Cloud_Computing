@@ -4,6 +4,7 @@ package org.spotify.grpc;
 
 service MetadataService {
   rpc getTrackMetadata(EntitiesRequest) returns (Tracks) {}
+  rpc getAlbumMetadata(EntitiesRequest) returns (Albums) {}
 }
 
 message EntitiesRequest {
@@ -22,4 +23,13 @@ message Tracks {
   repeated Track track = 1;
 }
 
-// TODO: Add protobuf definition for "Album" and "Albums"
+message Album{
+  uint64 id=1;
+  string name=2;
+  string artist=3;
+  repeated uint32 tracks=4;
+}
+message Albums{
+  repeated Album album=1;
+}
+

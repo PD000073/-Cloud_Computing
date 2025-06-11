@@ -1,9 +1,10 @@
 package org.spotify.db;
 
-// import com.google.protobuf.InvalidProtocolBufferException;
-// import com.google.protobuf.util.JsonFormat;
+ import com.google.protobuf.InvalidProtocolBufferException;
+ import com.google.protobuf.util.JsonFormat;
 import org.spotify.grpc.Track;
 import java.util.Map;
+ import org.spotify.grpc.Album;
 
 public class Database {
     private final Map<Integer, Track> tracks;
@@ -92,15 +93,15 @@ public class Database {
     //   TODO: Uncomment the function below after you've created the Protobuf definitions for Album in spotify.proto
     //   NOTE: Also uncomment the two imports at the top of this file for this function to work
 
-//    public Album findAlbumById(int id) {
-//        try {
-//            Album.Builder albumBuilder = Album.newBuilder();
-//            String albumJson = albums.get(id);
-//
-//            JsonFormat.parser().ignoringUnknownFields().merge(albumJson, albumBuilder);
-//            return albumBuilder.build();
-//        } catch (InvalidProtocolBufferException e) {
-//            return null;
-//        }
-//    }
+  public Album findAlbumById(int id) {
+        try {
+            Album.Builder albumBuilder = Album.newBuilder();
+            String albumJson = albums.get(id);
+
+            JsonFormat.parser().ignoringUnknownFields().merge(albumJson, albumBuilder);
+            return albumBuilder.build();
+        } catch (InvalidProtocolBufferException e) {
+            return null;
+        }
+    }
 }
