@@ -28,17 +28,23 @@ public class EmployeeCreationView extends Stage implements Observer {
     //TODO L03P01 MVC 3.1: Implement constructor of EmployeeCreationView and add observer to employee.
     public EmployeeCreationView(Controller controller, Employee employee) {
         this.employeeNameTextField = new TextField();
-
+        this.employee=employee;
+        this.controller=controller;
+        this.employee.addObserver(this);
         generateUserInterface();
     }
 
     //TODO L03P01 MVC 3.2: implement update() which is triggered when a change in the employee model is detected.
     @Override
     public void update() {
+        this.employeeNameTextField.setText(employee.getName());
+        this.setTitle(employee.getName());
     }
 
     // TODO L03P01 MVC 3.3: Implement save() which is triggered when clicking the 'Save Changes' button.
     private void save() {
+        employee.setName(employeeNameTextField.getText());
+        this.controller.addNewEmployee(employee);
     }
 
     private void generateUserInterface() {

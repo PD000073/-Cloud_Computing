@@ -14,6 +14,11 @@ public class Employee extends Observable {
 
     //TODO L03P01 MVC 1.1: Implement the Constructor and add getter and setter for all attributes.
     public Employee(String name, int id, String token, Role role, Event eventPreference) {
+        this.name=name;
+        this.id=id;
+        this.token=token;
+        this.role=role;
+        this.eventPreference=eventPreference;
     }
 
     public void setName(String name) {
@@ -23,7 +28,48 @@ public class Employee extends Observable {
     public String getName() {
         return name;
     }
-    
+
+    public int getId() {
+        return id;
+    }
+
+    public String getToken() {
+        return token;
+    }
+
+    public boolean isRegistered() {
+        return isRegistered;
+    }
+
+    public Event getEventPreference() {
+        return eventPreference;
+    }
+
+    public Role getRole() {
+        return role;
+    }
+
+    public void setToken(String token) {
+        this.token = token;
+    }
+
+    public void setEventPreference(Event eventPreference) {
+        this.eventPreference = eventPreference;
+    }
+
+    public void setRegistered(boolean registered) {
+        isRegistered = registered;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setRole(Role role) {
+        this.role = role;
+    }
+
+
     @Override
     public String toString() {
         return name;

@@ -25,7 +25,7 @@ public class EventController {
     //TODO L03P01 Facade Pattern 3.2: Implement the recordPreferences method.
     @PostMapping("recordPreferences")
     public String recordPreferences(@RequestBody Employee employee) {
-        if(!employee.getEventPreferences().equals(null)){
+        if(employee.getEventPreferences()!=null){
             preferencesList.add(employee.getEventPreferences());
             return "Event preferences recorded successfully";
         }
