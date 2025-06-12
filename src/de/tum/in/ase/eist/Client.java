@@ -1,6 +1,7 @@
 package de.tum.in.ase.eist;
 
 import de.tum.in.ase.eist.banking.BankAccountController;
+import de.tum.in.ase.eist.banking.BankingFacade;
 import de.tum.in.ase.eist.banking.TransactionController;
 
 public class Client {
@@ -11,42 +12,26 @@ public class Client {
     private String pinCode;
     private double balance;
 
-    private final TransactionController transactionController;
-    private final BankAccountController bankAccountController;
+    private final BankingFacade bankingFacade;
+
 
     public Client(String cardHolder, double initialBalance) {
         this.cardHolder = cardHolder;
         this.balance = initialBalance;
-        this.transactionController = new TransactionController();
-        this.bankAccountController = new BankAccountController();
+        this.bankingFacade= new BankingFacade();
+
     }
 
     public void depositCash(String pinCode, double cash) {
-        if (!bankAccountController.authenticate(this, pinCode)) {
-            System.out.println("Incorrect PIN Code. Access denied.");
-        } else if (cash <= 0) {
-            System.out.println("Bad request!");
-        } else {
-            transactionController.depositCash(this, cash);
-            System.out.println("Deposit of $" + cash + " completed. " +
-                    "Your current balance: " + this.getBalance());
-        }
+       bankingFacade.depositCash(this,pinCode,cash);
     }
 
     public void withdrawCash(String pinCode, double cash) {
-        if (!bankAccountController.authenticate(this, pinCode)) {
-            System.out.println("Incorrect PIN Code. Access denied.");
-        } else if (this.getBalance() < cash) {
-            System.out.println("Bad request!");
-        } else {
-            transactionController.withdrawCash(this, cash);
-            System.out.println("Withdraw of $" + cash + " completed. " +
-                    "Your current balance: " + this.getBalance());
-        }
+        bankingFacade.withdrawCash(this,pinCode,cash);
     }
 
     public void openBankAccount() {
-        bankAccountController.openBankAccount(this);
+        bankingFacade.openBankAccount(this);
     }
 
     public String getCardHolder() {
