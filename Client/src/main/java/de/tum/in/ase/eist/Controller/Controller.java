@@ -31,6 +31,8 @@ public class Controller {
 
     // TODO: Implement addNewEmployee(...). Add the employee to the eventRegistrationView and then notify all of its observers
     public void addNewEmployee(EmployeeAdapter employee) {
+        eventRegistrationView.addNewEmployee(employee);
+        employee.notifyObservers();
     }
 
     public void displayEmployee(EmployeeAdapter employee) {

@@ -44,6 +44,7 @@ public class EmployeeCreationView extends Stage implements Observer {
     // TODO: Implement save() which is triggered when clicking the 'Save Changes' button
     private void save() {
         //TODO: set the employee name from the text field before adding it
+        employee.setName(employeeNameTextField.getText());
         this.controller.addNewEmployee(employee);
     }
 
