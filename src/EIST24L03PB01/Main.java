@@ -7,6 +7,7 @@ import java.util.Scanner;
 public final class Main {
     private final Client client = new Client();
 
+
     public static void main(String[] args) {
         Main main = new Main();
         main.operate();
