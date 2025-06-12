@@ -31,12 +31,10 @@ public class EventFacade {
 
     //TODO L03P01 Facade Pattern 1.3: Implement the sendPreferences method.
     public void sendPreferences(Employee employee, Event event) {
-        Event preferedEvent=employee.getEventPreferences();
-        if(preferedEvent.equals(event)){
+        if (employee.getIsRegistered()) {
             employee.setEventPreferences(event);
             eventClient.recordPreferences(employee);
-        }
-        else{
+        } else {
             System.out.println("Employee should register to the event first!");
         }
     }
