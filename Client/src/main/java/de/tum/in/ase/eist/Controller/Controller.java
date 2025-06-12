@@ -32,6 +32,8 @@ public class Controller {
 
     //TODO L03P01 MVC 2.1: Implement addNewEmployee(...).
     public void addNewEmployee(Employee employee) {
+        eventRegistrationView.addNewEmployee(employee);
+        employee.notifyObservers();
     }
 
     public void displayEmployee(Employee employee) {
