@@ -18,11 +18,14 @@ public class EventFacade {
         try {
             if (employee.getRole() == Employee.Role.MANAGER) {
                 //TODO: generate and set token
+                employee.setToken(tokenGeneratorClient.generateToken(employee));
                 try {
                     String registrationResponse = "";
                     //TODO: register the event in the eventClient
+                    registrationResponse=eventClient.registerEvent(employee);
                     if (registrationResponse.equals("Registration is successful")) {
                         //TODO: Employee registered status should be set to true
+                        employee.setIsRegistered(true);
                     } else {
                         System.out.println("Registration failed");
                     }
@@ -31,7 +34,7 @@ public class EventFacade {
                 }
             } else {
                 //TODO: print "Only managers can register the event!"
-                System.out.println("");
+                System.out.println("Only managers can register the event!");
             }
         } catch (Exception e) {
 

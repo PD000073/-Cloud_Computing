@@ -21,12 +21,13 @@ public class EventController {
     public String registerEvent(@RequestBody Employee employee) {
         String token = tokenHash(employee.getName() + employee.getId());
         //TODO: Check the token of the employee
-        if (false) {
+        if (token.equals(employee.getToken())) {
             //TODO: Add the employee to the registered list
+            registeredList.add(employee);
             return "Registration is successful";
         } else {
             //TODO: print "Registration failed"
-            return "";
+            return "Registration failed";
         }
     }
 
