@@ -16,12 +16,20 @@ public class EventController {
     //TODO L03P01 Facade Pattern 3.1: Implement the registerEvent method.
     @PostMapping("registerEvent")
     public String registerEvent(@RequestBody Employee employee) {
-        return "";
+        if(employee.getToken().equals(tokenHash(employee.getName()+employee.getId()))){
+            registeredList.add(employee);
+            return  "Registration is successful";
+        }
+        return "Registration failed";
     }
     //TODO L03P01 Facade Pattern 3.2: Implement the recordPreferences method.
     @PostMapping("recordPreferences")
     public String recordPreferences(@RequestBody Employee employee) {
-        return "";
+        if(!employee.getEventPreferences().equals(null)){
+            preferencesList.add(employee.getEventPreferences());
+            return "Event preferences recorded successfully";
+        }
+        return "Event preferences aren't set";
     }
 
     public static String tokenHash(String input) {

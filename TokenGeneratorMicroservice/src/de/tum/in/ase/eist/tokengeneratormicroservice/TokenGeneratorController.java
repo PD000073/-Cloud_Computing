@@ -16,7 +16,7 @@ public class TokenGeneratorController {
     //TODO L03P01 Facade Pattern 2.1: Implement the getToken method.
     @PostMapping("getToken")
     public String generateToken(@RequestBody Employee employee) {
-        return "";
+        return tokenHash(employee.getName()+employee.getId());
     }
 
     public static String tokenHash(String input) {
