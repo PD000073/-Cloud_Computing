@@ -11,12 +11,10 @@ class ShardedDatabase:
     def hash_key(self, book):
         # TODO : Hash the received key following the instructions provided
         first_letter =book[0].upper()
-        if first_letter.isalpha():
+        if not first_letter.isalpha():
             return 9
         alphabet_index=ord(first_letter)-ord('A')
         node_index=alphabet_index//3
-        if node_index==9:
-            return 8
         return node_index
 
     def store_books(self):
