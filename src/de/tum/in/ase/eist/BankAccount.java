@@ -18,13 +18,23 @@ public class BankAccount {
     // TODO 1: Add synchronization mechanisms to prevent Race Condition
     // Deposits the given amount to this bank account
     public void deposit(long amount) {
-        this.balance += amount;
+        securityMutex.lock();
+        try {
+            this.balance += amount;
+        }finally {
+            securityMutex.unlock();
+        }
     }
 
     // TODO 1: Add synchronization mechanisms to prevent Race Condition
     // Withdraws the given amount from this bank account
     public void withdraw(long amount) {
-        this.balance -= amount;
+        securityMutex.lock();
+        try{
+        this.balance -= amount;}
+        finally{
+            securityMutex.unlock();
+        }
     }
 
     // DO NOT CHANGE THIS METHOD!
@@ -58,7 +68,13 @@ public class BankAccount {
     // The given amount is transferred from this bank account to the destination bank account.
     public void transfer(BankAccount destination, long amount) {
         // TODO 2: Prevent the deadlock
+        BankAccount first,second;
+        if(this.accountId<destination.accountId){
         secureTransfer(destination, amount, this.securityMutex, destination.securityMutex);
+        }
+        else{
+            secureTransfer(destination,amount,destination.securityMutex,this.securityMutex);
+        }
     }
 
     public long getBalance() {
