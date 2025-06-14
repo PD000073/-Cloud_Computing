@@ -31,11 +31,11 @@ class ChordHash:
     # TODO 2 implement the hash key function
     def hash_key(self, key):
         
-        return fnv1a_hash(key)%self.size()
+        return fnv1a_hash(key) % self.size
 
     # TODO 3 implement the helper function find successor
     def find_successor(self, key):
-        hashed_key=hash_key(self,key)
+        hashed_key=self.hash_key(key)
         succ=[node_id for node_id in self.nodes if node_id>hashed_key]        
         if succ:
             return min(succ)    
@@ -44,7 +44,7 @@ class ChordHash:
 
     # TODO 4 implement the function inserting a key (use the find_successor function)
     def insert_key(self, key):
-        successor_node_id=self.find_successor(self,key)
+        successor_node_id=self.find_successor(key)
         self.nodes[successor_node_id].add(key)
         return successor_node_id
 
