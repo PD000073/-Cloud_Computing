@@ -75,7 +75,7 @@ def main():
     # Step 3 - Generate and write Undo Log
     print("Undo log generation..")
     # TODO: Generate undo log and write it to undo log file
-    undo_operation=Logger.generate_undo_log(operations,comparison_kv_store)
+    undo_operation=Logger.generate_undo_log(operations,initial_kv_store)
     Logger.write_undo_log("undo_log.log",undo_operation)
 
     print("KV store after operations:", comparison_kv_store)
@@ -84,12 +84,13 @@ def main():
     print("After applying undo log:")
     ###### TODO: Apply Undo Log here ###############
     Logger.apply_log("undo_log.log",kv_store)
-
+    print(kv_store.state)
     # Step 5 - Apply Redo Log to the KV-store
     print("After applying redo log:")
     ###### TODO: Apply Redo Log here ###############
     Logger.write_undo_log("redo_log.log",operations)
     Logger.apply_log("redo_log.log",kv_store)
+    print(kv_store.state)
     # Step 6 - Comparison of initial state and the state after the log files
     if kv_store.compare_states(comparison_kv_store):
         print("Success! The final state matches the initial state.")
