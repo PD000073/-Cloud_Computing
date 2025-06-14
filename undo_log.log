@@ -1,0 +1,4 @@
+{"action": "set", "key": "gender", "value": "male"}
+{"action": "set", "key": "country", "value": "USA"}
+{"action": "set", "key": "age", "value": 28}
+{"action": "set", "key": "name", "value": "Mark"}
