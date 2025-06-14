@@ -1,6 +1,5 @@
 import json
 
-
 # DO NOT EDIT
 # function used for hashing the strings
 def fnv1a_hash(key):
@@ -25,19 +24,29 @@ class ChordHash:
 
     # TODO 1 implement a function adding a node
     def add_node(self, node_id):
-        return
+        if node_id in self.nodes:
+            raise ERROR_MESSAGE("The key already exists")
+        self.nodes[node_id]=set()
 
     # TODO 2 implement the hash key function
     def hash_key(self, key):
-        return
+        
+        return fnv1a_hash(key)%self.size()
 
     # TODO 3 implement the helper function find successor
     def find_successor(self, key):
-        return
+        hashed_key=hash_key(self,key)
+        succ=[node_id for node_id in self.nodes if node_id>hashed_key]        
+        if succ:
+            return min(succ)    
+        else:
+            return min(self.nodes)
 
     # TODO 4 implement the function inserting a key (use the find_successor function)
     def insert_key(self, key):
-        return
+        successor_node_id=self.find_successor(self,key)
+        self.nodes[successor_node_id].add(key)
+        return successor_node_id
 
     # helper function for displaying the chord ring
     def print_ring(self):
