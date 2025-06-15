@@ -12,7 +12,11 @@ public class CapabilityManager {
         Add a new variable capabilityMap as depicted in the UML diagram.
         Don't forget to initialize the variable in the constructor.
      */
+    private final HashMap<Application,Set<Capability>> capabilityMap;
+    private Capability capability;
+
     public CapabilityManager(HashMap<Application, Set<Capability>> capabilityMap) {
+        this.capabilityMap=capabilityMap;
     }
 
     /*
@@ -21,6 +25,7 @@ public class CapabilityManager {
         that it adds a capability of an application, to the capabilityMap, if it does not exist yet.
      */
     public void grantCapability(Application application, Capability capability) {
+      capabilityMap.computeIfAbsent(application,k->new HashSet<>()).add(capability);
     }
 
     /*
@@ -29,6 +34,10 @@ public class CapabilityManager {
         that it removes a capability of an application of the capabilityMap, if it exists.
      */
     public void revokeCapability(Application application, Capability capability) {
+        capabilityMap.computeIfPresent(application,(app,capabilities)->{
+            capabilities.remove(capability);
+            return capabilities.isEmpty() ? null:capabilities;
+        });
     }
 
     /*
@@ -39,6 +48,17 @@ public class CapabilityManager {
         Hint: Check the Capability class for useful methods.
      */
     public boolean hasCapability(Application application, File file, Permission permission) {
+
+        Set<Capability> capabilities=capabilityMap.get(application);
+        if(capabilities!=null){
+           for(Capability cap:capabilities){
+               if(cap.getFile().equals(file) && cap.getPermissions().equals(permission)){
+                   return true;
+               }
+           }
+
+
+        }
         return false;
     }
 
@@ -49,5 +69,7 @@ public class CapabilityManager {
         "old" application and grants it for the "new" application.
      */
     public void  delegateCapability(Application oldApplication, Application newApplication, Capability capability) {
+        grantCapability(newApplication,capability);
+        revokeCapability(oldApplication,capability);
     }
 }

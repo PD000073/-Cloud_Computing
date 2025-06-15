@@ -4,12 +4,17 @@ import java.io.File;
 
 public class Application {
 
+    private String name;
+    private final FileAccessController fileAccessController;
+
     /*
     TODO 1.1
         add its variables name and fileAccessController according to the UML diagram
         in the exercise description and initialize all variables in the constructor
      */
     public Application(String name, FileAccessController fileAccessController) {
+        this.name=name;
+        this.fileAccessController=fileAccessController;
     }
 
     /*
@@ -20,6 +25,7 @@ public class Application {
         as already done in the FileAccessController class.
      */
     public void readFile(File file) {
+        this.fileAccessController.readFile(this,file);
     }
 
     /*
@@ -31,6 +37,7 @@ public class Application {
         however exception handling is not required, as already done in the FileAccessController class.
      */
     public void writeFile(File file, String test) {
+        this.fileAccessController.writeFile(this,file,test);
     }
 
     /*
@@ -41,5 +48,6 @@ public class Application {
         as already done in the FileAccessController class.
      */
     public void executeFile(File file) {
+        this.fileAccessController.executeFile(this,file);
     }
 }
