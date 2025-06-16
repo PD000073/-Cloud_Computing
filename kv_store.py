@@ -120,6 +120,21 @@ def apply_operation(operation, store):
         store.pop(key)
     # other actions here
     # TODO
+    elif action in ["add", "subtract", "multiply", "divide"]:
+        current = convert_string_to_number(store.get(key, "0"))
+        val = convert_string_to_number(operation["value"])
+        if action == "add":
+            result = current + val
+            store[key] = str(result)
+        elif action == "subtract":
+            result = current - val
+            store[key] = str(result)
+        elif action == "multiply":
+            result = current * val
+            store[key] = str(result)
+        elif action == "divide":
+            result = current / val if val != 0 else 0
+            store[key] = str(result)
 
 def main(initial_kv_store, operation_list_list, undo_operation_list_list, redo_log_file, undo_log_file):
     """
@@ -168,24 +183,16 @@ def main(initial_kv_store, operation_list_list, undo_operation_list_list, redo_l
     with open(undo_log_file, "w") as file:
         for operation_list in undo_operation_list_list:
             # TODO Step 3: Write undo log to corresponding log file.
-            for op in operation_list:
-                undo_log_file.write(json.dumps(op)+"\n")
-            undo_log_file.write(json.dumps(operation_list)+"\n")
+            file.write(json.dumps(operation_list)+"\n")
             
 
     # TODO Step 4: Apply Undo Log
     # apply_log here
-    apply_log("undo_log_file.log",kv_store)
+    apply_log(undo_log_file,kv_store)
 
     # TODO Step 5: Apply Redo Log
     # apply_log here
-    with open(redo_log_file, "w") as file:
-        for operation_list in operation_list_list:
-            for op in operation_list:
-                redo_log_file.write(json.dumps(op)+"\n")
-            redo_log_file.write(json.dumps(operation_list)+"\n")
-
-    apply_log("redo_log_file.log",kv_store)
+    apply_log(redo_log_file,kv_store)
     # Step 6: Comparison of initial state and the state after the log files
     
     return kv_store, comparison_kv_store
