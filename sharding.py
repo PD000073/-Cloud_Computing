@@ -124,15 +124,32 @@ class ShardedDatabase:
     
     # TODO 4: implement this method as stated in the exercise description
     def create_replicates(self):
-        return 
+        self.replicate_nodes = {}
+        for i in range(self.num_nodes):
+            self.replicate_nodes[i] = {}
+            all_keys = list(self.nodes[i].getall())
+            for key in all_keys:
+                value = self.nodes[i].get(key)
+                self.replicate_nodes[i][key] = value
+        return self.replicate_nodes 
     
     # TODO 5: implement this method as stated in the exercise description
     def recover_node(self, node_index):
-        return 
+          if self.replicate_nodes and node_index in self.replicate_nodes:
+            for key, value in self.replicate_nodes[node_index].items():
+                self.nodes[node_index].set(key, value)
+            self.nodes[node_index].dump()
+            return self.nodes[node_index]
+          return None
+ 
     
     # TODO 6: implement this method as stated in the exercise description
     def recover_nodes(self,nodes_to_recover):
-        return 
+        recovered = []
+        for node_index in nodes_to_recover:
+            recovered_node = self.recover_node(node_index)
+            recovered.append(recovered_node)
+        return recovered 
 
 
 
