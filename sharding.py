@@ -89,7 +89,7 @@ class ShardedDatabase:
     def doesDBContainKeys(self, keys: list):
         
         for key in keys:
-            if key not in self.nodes:
+            if not self.doesDBContainKey(key):
                 return False
         return True
 
@@ -98,7 +98,29 @@ class ShardedDatabase:
 
     # TODO 3: implement this method as stated in the exercise description
     def empty_nodes_check_remaining(self,nodes_to_empty=None):
-        return
+        if nodes_to_empty is None:
+            nodes_to_empty = []
+
+        deleted_keys = []
+        remaining_keys = []
+
+        for i in range(self.num_nodes):
+            all_keys = list(self.nodes[i].getall())
+            if i in nodes_to_empty:
+                deleted_keys.extend(all_keys)
+            else:
+                remaining_keys.extend(all_keys)
+
+        self.empty_nodes(nodes_to_empty)
+
+        if deleted_keys:
+            if not self.doesDBContainKeys(remaining_keys):
+                raise Exception(self.ERROR_MESSAGE_INVALID_DELTA)
+            if self.doesDBContainKeys(deleted_keys):
+                raise Exception(self.ERROR_MESSAGE_INVALID_DELTA)
+
+        return [remaining_keys, deleted_keys]
+
     
     # TODO 4: implement this method as stated in the exercise description
     def create_replicates(self):
