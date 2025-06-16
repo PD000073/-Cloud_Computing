@@ -112,7 +112,7 @@ def apply_operation(operation, store):
     
     # non-existent key handling here
     # TODO
-    
+    current = convert_string_to_number(store.get(key, "0"))
     # operation handling here
     if action == "set":
         store[key] = str(convert_string_to_number(operation["value"]))
@@ -172,10 +172,15 @@ def main(initial_kv_store, operation_list_list, undo_operation_list_list, redo_l
             # Hint: Consider if the key existed in the initial store or not
             # Hint: Consider machine precision for division
             
-            if key in initial_kv_store :
-                undo_operations_list.append({"action":action,"key":key,"value":initial_kv_store[key]})
-            else:
-                undo_operations_list.append({"action":action,"key":key})
+            if action == "set" or action in ["add", "subtract", "multiply", "divide"]:
+                if key in initial_kv_store:
+                     undo_operations_list.append({"action": "set", "key": key, "value": initial_kv_store[key]})
+                else:
+                     undo_operations_list.append({"action": "delete", "key": key})
+            elif action == "delete":
+                if key in initial_kv_store:
+                     undo_operations_list.append({"action": "set", "key": key, "value": initial_kv_store[key]})
+
         undo_operation_list_list.append(undo_operations_list)
             
 

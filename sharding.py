@@ -126,12 +126,16 @@ class ShardedDatabase:
     def create_replicates(self):
         self.replicate_nodes = {}
         for i in range(self.num_nodes):
+            node = self.nodes[i]
+            if not hasattr(node, "getall"):
+             raise TypeError(f"Node {i} is not a pickledb object. Got type: {type(node)}")
+
             self.replicate_nodes[i] = {}
-            all_keys = list(self.nodes[i].getall())
+            all_keys = list(node.getall())
             for key in all_keys:
-                value = self.nodes[i].get(key)
-                self.replicate_nodes[i][key] = value
-        return self.replicate_nodes 
+             value = node.get(key)
+             self.replicate_nodes[i][key] = value
+        return self.replicate_nodes
     
     # TODO 5: implement this method as stated in the exercise description
     def recover_node(self, node_index):
