@@ -112,7 +112,7 @@ def apply_operation(operation, store):
     
     # non-existent key handling here
     # TODO
-
+    
     # operation handling here
     if action == "set":
         store[key] = str(convert_string_to_number(operation["value"]))
@@ -141,6 +141,7 @@ def main(initial_kv_store, operation_list_list, undo_operation_list_list, redo_l
     for operation_list in operation_list_list:
         # TODO Step 1: Log and apply operations
         # Hint: you should consider using redo_log_file with logging function.
+        log_and_apply_operations(operation_list,kv_store,redo_log_file)
 
 
     comparison_kv_store = kv_store.copy()
@@ -155,6 +156,11 @@ def main(initial_kv_store, operation_list_list, undo_operation_list_list, redo_l
             # ["set", "delete", "add", "subtract", "multiply", "divide"]
             # Hint: Consider if the key existed in the initial store or not
             # Hint: Consider machine precision for division
+            
+            if key in initial_kv_store :
+                undo_operations_list.append({"action":action,"key":key,"value":initial_kv_store[key]})
+            else:
+                undo_operations_list.append({"action":action,"key":key})
         undo_operation_list_list.append(undo_operations_list)
             
 
@@ -162,13 +168,24 @@ def main(initial_kv_store, operation_list_list, undo_operation_list_list, redo_l
     with open(undo_log_file, "w") as file:
         for operation_list in undo_operation_list_list:
             # TODO Step 3: Write undo log to corresponding log file.
+            for op in operation_list:
+                undo_log_file.write(json.dumps(op)+"\n")
+            undo_log_file.write(json.dumps(operation_list)+"\n")
             
 
     # TODO Step 4: Apply Undo Log
     # apply_log here
+    apply_log("undo_log_file.log",kv_store)
 
     # TODO Step 5: Apply Redo Log
     # apply_log here
+    with open(redo_log_file, "w") as file:
+        for operation_list in operation_list_list:
+            for op in operation_list:
+                redo_log_file.write(json.dumps(op)+"\n")
+            redo_log_file.write(json.dumps(operation_list)+"\n")
 
+    apply_log("redo_log_file.log",kv_store)
     # Step 6: Comparison of initial state and the state after the log files
+    
     return kv_store, comparison_kv_store
