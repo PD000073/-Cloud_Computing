@@ -82,11 +82,17 @@ class ShardedDatabase:
 
     # TODO 1: implement this method as stated in the exercise description
     def doesDBContainKey(self, key: str):
-        return
+        if key in self.nodes:
+            return True
+        return False
     
     # TODO 2: implement this method as stated in the exercise description
     def doesDBContainKeys(self, keys: list):
-        return
+        
+        for key in keys:
+            if key not in self.nodes:
+                return False
+        return True
 
     ERROR_MESSAGE_INVALID_DELTA = "The values still in the database are not what they should be"
     replicate_nodes = None
@@ -121,7 +127,7 @@ sharded_db.create_replicates()
 
 nodes_to_be_emptied = [3,4]
 try:
-    still_available, deleted = sharded_db.empty_nodes_check_remaining(nodes_to_be_emptied)
+    still_available, deleted = sharded_db.empty_nodes_check_remaining(nodes_to_be_emptied) 
     print("Still available ", still_available)
     print("Deleted ", deleted)
 except:
