@@ -8,6 +8,7 @@ class BookTest {
 	// TODO 1: Test getTitle()
     @Test
     void testGetTitle(){
+
         String title = "Effective Java";
         String author = "Joshua Bloch";
         String[] pages = {"Page 1", "Page 2", "Page 3"};
