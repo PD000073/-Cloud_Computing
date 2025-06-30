@@ -8,7 +8,6 @@ class BookTest {
 	// TODO 1: Test getTitle()
     @Test
     void testGetTitle(){
-
         String title = "Effective Java";
         String author = "Joshua Bloch";
         String[] pages = {"Page 1", "Page 2", "Page 3"};
@@ -30,7 +29,7 @@ class BookTest {
 
     // TODO 3: Test getPageCount() when zero pages
     @Test
-    void testNoPages() {
+    void testNoPages(){
         String title = "Empty Book";
         String author = "No Author";
         String[] pages = {};
@@ -40,7 +39,7 @@ class BookTest {
     }
     // TODO 4: Test getPageCount() when three pages
     @Test
-    void testThreePages() {
+    void testThreePages(){
         String title = "Effective Java";
         String author = "Joshua Bloch";
         String[] pages = {"Page 1", "Page 2", "Page 3"};
