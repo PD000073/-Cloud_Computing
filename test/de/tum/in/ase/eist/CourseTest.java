@@ -15,7 +15,7 @@ class CourseTest {
     }
 	// TODO 2: Test getNumberOfAttendees()
     @Test
-    void testGetNumberOfAttendees() {
+    void testThreeAttendees() {
         Course course = new Course("Software Engineering");
 
         assertEquals(0, course.getNumberOfAttendees());
@@ -26,6 +26,11 @@ class CourseTest {
         attendees.add(new Student("Charlie", "Brown", "2002-03-03", "Mechanical Engineering", "Chemistry"));
         course.setAttendees(attendees);
         assertEquals(3, course.getNumberOfAttendees());
+    }
+    @Test
+    void testNoAttendees() {
+        Course course = new Course("Software Engineering");
+        assertEquals(0, course.getNumberOfAttendees());
     }
 
 

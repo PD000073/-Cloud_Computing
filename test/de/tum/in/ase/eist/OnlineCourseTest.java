@@ -20,4 +20,13 @@ class OnlineCourseTest {
             fail("Expected no exception for valid URL, but got: " + e.getMessage());
         }
     }
+    @Test
+    void testSetOnlineCourseUrlWithInvalidUrl(){
+        OnlineCourse onlineCourse = new OnlineCourse("Advanced Java Programming");
+        String invalidUrl = "htp://invalid-url";
+
+        assertThrows(MalformedURLException.class, () -> {
+            onlineCourse.setUrl(invalidUrl);
+        });
+    }
 }
