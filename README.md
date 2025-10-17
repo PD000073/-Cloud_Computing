@@ -1,41 +1,84 @@
-# Parallelism: A Multi-threaded Saga
+# Concurrency: A Multi-threaded Saga
 
-Due to a recent economic stimulus package for university students announced by the German government, students are rushing to the bank to take advantage of the financial benefits provided.
-However, this causes internal chaos at the bank, because the `BankAccount`s are unprepared for the overwhelming activity, which can lead to potential race conditions.
+This project demonstrates basic concurrency concepts in Java using a simple `BankAccount` class.
+It contains a small test harness (`Main`) that stresses the account implementation with multiple threads
+to show how race conditions and deadlocks can be prevented using explicit locking and a simple ordering strategy.
 
-**Note**: For the sake of simplicity, the `balance` of a `BankAccount` may also be negative.
+## Repository structure
 
-## Part 1: Race Conditions
+- `src/de/tum/in/ase/eist/BankAccount.java` — The thread-safe bank account implementation.
+- `src/de/tum/in/ase/eist/Main.java` — Small program that runs two tests: (1) race condition stress test, (2) deadlock test.
+- `build.gradle` — Gradle build file (Java 17)
 
-**You have the following task:**
+## What this program does
 
-1. **Fix the Race Conditions**
+1. Race condition test
+   - Creates a single `BankAccount` with an initial balance.
+   - Spawns many thread pairs. Each deposit thread performs a large number of `deposit(1)` calls and each
+     corresponding withdraw thread performs the same number of `withdraw(1)` calls.
+   - If the deposit/withdraw operations are not properly synchronized, the final balance will deviate from the original
+     balance due to lost updates (race conditions). The implementation uses explicit locking to avoid this.
 
-Your first task is to ensure the integrity of the banking system by preventing race conditions in the face of countless `deposit` and `withdraw` requests made on a single `BankAccount`.
-Implement synchronization mechanisms that ensure consistent execution of `deposit` and `withdraw` transactions, even when the system is faced with many such transactions executed in parallel.
+2. Deadlock test
+   - Creates two `BankAccount` instances and starts two threads which transfer money in opposite directions.
+   - A naive implementation that locks each account's mutex in an arbitrary order can deadlock when two threads
+     attempt to lock the accounts in reverse order simultaneously. This program prevents that by always acquiring locks
+     in a consistent global order derived from a unique `accountId`.
 
-Note that we have already provided a `main()` function in the `Main` class that allows you to test your solution for race conditions.
+## Implementation details and design decisions
 
-**Hint**: There are multiple possible solutions.
+BankAccount.java — key fields and methods:
 
-## Part 2: Deadlocks
+- `private final ReentrantLock securityMutex;`
+  - Each `BankAccount` has its own `ReentrantLock` used to protect the `balance` field and to coordinate transfers.
 
-The bank also supports transferring money from one `BankAccount` to another using the `transfer()` method.
-Furthermore, the bank has recently introduced a new security feature:
-When transferring funds between two accounts, the `securityMutex` from each of the bank accounts involved in the transaction must be locked before, and unlocked after, the actual transfer of money.
-However, this creates a problem in an edge case that the programmers of the banking system have not noticed.
-For a certain multi-threaded combination of transfer requests (i.e. when multiple transfer requests are executed at the same time on different threads), the system will encounter a deadlock.
+- `deposit(long amount)` and `withdraw(long amount)`
+  - Both methods acquire `securityMutex` before updating `balance`, then release the lock in a `finally` block.
+  - This prevents race conditions during concurrent modifications of `balance`.
 
-**You have the following task:**
+- `secureTransfer(BankAccount destination, long amount, ReentrantLock firstMutex, ReentrantLock secondMutex)`
+  - This private helper locks two mutexes in a specific order (firstMutex then secondMutex), performs the withdraw
+    from the source account and deposit into destination, then unlocks in reverse order.
+  - The method contains an `artificialSleep()` call between locking the two mutexes. This is intentional for testing
+    — it increases the chance that two concurrently running threads interleave their locking attempts so the deadlock
+    prevention strategy can be validated.
 
-1. **Fix the Deadlock**
+- `transfer(BankAccount destination, long amount)`
+  - To avoid deadlocks, the method determines a consistent ordering between the two accounts and calls `secureTransfer`
+    with the locks in that order. The ordering is based on the `accountId`, which is unique and assigned at construction.
+  - By always acquiring locks in the same global order (lowest id first), cyclic waiting is prevented, which rules out deadlocks.
 
-It is now your job to find this deadlock, and prevent it.
+Notes about choices and safety:
 
-The `Main` class already contains some code that will help you test whether the deadlock is (still) present.
+- ReentrantLock is used instead of `synchronized` to make explicit locking and lock objects visible in the code.
+- Both `deposit` and `withdraw` lock their own account's mutex. `secureTransfer` locks both accounts' mutexes, but then calls
+  `withdraw` and `deposit` which will attempt to lock again. The current implementation uses the same `ReentrantLock` objects
+  and the thread already holds the lock, so reentrant behavior is safe and expected.
 
-As indicated in the todos in the code, you will have to make changes to the `transfer()` method.
-Importantly, you are **not** allowed to change any of the code in the `secureTransfer()` method.
-If you change anything in the `secureTransfer()` method, you will automatically receive 0 points for this part.
+## How to build and run (Windows PowerShell)
 
-**Hint**: The `accountId` in `BankAccount` might be helpful.
+From the project root (where `gradlew.bat` and `build.gradle` are located):
+
+```powershell
+# Build the project
+.\gradlew.bat build
+
+# Run the program
+.\gradlew.bat run --no-daemon -q --console=plain -Pexec.args=""
+```
+
+Or run the compiled classes directly using the `java` command (after `build`):
+
+```powershell
+java -cp build\classes\java\main de.tum.in.ase.eist.Main
+```
+
+Expected output (approximate):
+
+- A section titled `=== Test for Race Condition:` showing the original and new balance. With correct synchronization, these should match.
+- A section titled `=== Test for Deadlock:` that ends with the message:
+
+```
+Both threads have terminated, so it seems like the deadlock has been eliminated!
+```
+
